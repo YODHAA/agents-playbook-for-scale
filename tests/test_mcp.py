@@ -26,5 +26,5 @@ def test_tavily_key_goes_in_a_header_not_the_url(monkeypatch):
 
 def test_agent_finds_a_colleague_over_mcp():
     out = final_answer(build_agent(), {"messages": [("user", "Who is Lee?")]},
-                       context=DEMO_USERS["mayank"])
+                       context=DEMO_USERS["Saurabh"])
     assert "Security" in out

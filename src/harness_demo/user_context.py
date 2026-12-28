@@ -8,14 +8,14 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class UserContext:
-    user_id: str = "mayank"
-    name: str = "Mayank"
+    user_id: str = "Saurabh"
+    name: str = "Saurabh"
     role: str = "employee"           # "employee" or "hr"
-    email: str = "mayank@createhq.example"
+    email: str = "Saurabh@createhq.example"
 
 
 DEMO_USERS = {
-    "mayank": UserContext(),
+    "Saurabh": UserContext(),
     "alex": UserContext("alex", "Alex", "hr", "alex@createhq.example"),
 }
 

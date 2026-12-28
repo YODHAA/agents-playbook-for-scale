@@ -18,7 +18,7 @@ uv run python learn/02_tool_by_hand.py    # the loop by hand, one tool call
 uv run python learn/03_agent_loop.py      # the same loop, run by create_agent
 ```
 - Ask: *How many days of annual leave do I get?* Watch the `search_docs` step.
-- Sign in as Mayank and ask about *salary bands*: nothing. Sign in as Alex (HR): the bands.
+- Sign in as Saurabh and ask about *salary bands*: nothing. Sign in as Alex (HR): the bands.
 
 ## Look at
 `git diff 01-mini-chatgpt 02-agent-and-tools -- src/` shows the whole change.
