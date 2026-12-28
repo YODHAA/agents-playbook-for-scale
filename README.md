@@ -1,80 +1,195 @@
-<p align="center"><a href="https://learn.krishnaikacademy.com/web/checkout/6ace58af14ccec3b480b1a24"><img src="docs/assets/ai-system-design-bootcamp.jpg" alt="Complete AI System Design And Infrastructure Bootcamp" width="480"></a></p>
+<div align="center">
 
-> ### 🚀 Complete AI System Design And Infrastructure Bootcamp · Krish Naik Academy
-> Build, deploy and scale production-ready AI systems, from architecture to cloud.
->
-> - **Mentors:** Mayank Aggarwal and Sourangshu Paul
-> - **Starts:** 10 January 2027 · Saturdays and Sundays, 8–11 pm IST · live online + recordings
-> - **Program:** 6.5 months (28 weeks) · 56 live sessions · 4 core modules + 6 production projects · intermediate to advanced
-> - **You'll learn:** spec-driven AI development, AI coding agents, multi-agent systems with MCP and A2A, inference engineering (vLLM, SGLang, quantization, caching), AI infrastructure on AWS, GCP and Azure with Docker, Kubernetes and Terraform, and production RAG, voice AI, observability, security and evaluation
->
-> **[Enroll here](https://learn.krishnaikacademy.com/web/checkout/6ace58af14ccec3b480b1a24)** and use the coupon code **`Mayank`** for an extra **15% off**.
->
-> 📺 Like this project? **[Subscribe to my YouTube channel](https://www.youtube.com/@tech.mayankagg)** for more AI system design, agents and Claude Code tutorials.
+# Agents Playbook for Scale
 
----
+**From a 1-file Mini ChatGPT to a production-ready, cloud-scale Multi-Agent System — built branch by branch.**
 
-# Multi-Agent Harness: from Mini ChatGPT to a reliable multi-agent system
+[![Branch](https://img.shields.io/badge/branch-main-2563eb?style=for-the-badge&logo=git&logoColor=white)](https://github.com/YODHAA/agents-playbook-for-scale/tree/main)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776ab?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![uv](https://img.shields.io/badge/uv-managed-de5fe9?style=for-the-badge)](https://docs.astral.sh/uv/)
+[![Offline Ready](https://img.shields.io/badge/Offline%20Mode-MODEL%3Dfake-16a34a?style=for-the-badge)](#quick-start)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
-**One project, built branch by branch.** You start with a chatbot in one screen and finish with a multi-agent system that has real tools, memory, guardrails, tracing and evals. Each branch adds one layer. Switch branches to see exactly what changed and why.
+[🚀 Start at Stage 01 (`01-mini-chatgpt`)](https://github.com/YODHAA/agents-playbook-for-scale/tree/01-mini-chatgpt) · [☁️ Jump to Stage 10 (`10-aws-ready`)](https://github.com/YODHAA/agents-playbook-for-scale/tree/10-aws-ready) · [🌿 All Branches](https://github.com/YODHAA/agents-playbook-for-scale/branches)
 
-The app is the **CreateHQ Assistant**: an assistant for employees of CreateHQ, a made-up software company. It answers questions about company policy, searches the web, finds colleagues, does maths, remembers you, and sends emails (with your approval).
+</div>
 
 ---
 
-## The branches
+> **📍 Current Branch: `main`** — Full reference implementation (matches `08-tracing-and-evals`) with complete architecture docs (`HLD`, `LLD`, `ARCHITECTURE`).
+>
+> Switch to [`01-mini-chatgpt`](https://github.com/YODHAA/agents-playbook-for-scale/tree/01-mini-chatgpt) to follow the step-by-step progression from scratch, or jump to [`09-advanced-harness`](https://github.com/YODHAA/agents-playbook-for-scale/tree/09-advanced-harness) and [`10-aws-ready`](https://github.com/YODHAA/agents-playbook-for-scale/tree/10-aws-ready) for production & cloud scale.
 
-| # | Branch | What it adds | You learn |
-|---|---|---|---|
-| 01 | `01-mini-chatgpt` | Setup, one model call per turn, streaming, any provider (OpenAI, Anthropic, OpenRouter, or offline) | What a chatbot really is; the model as a swappable dependency |
-| 02 | `02-agent-and-tools` | `create_agent`, tools (company docs search, calculator), who is asking | The agent loop: the model asks, your code acts |
-| 03 | `03-mcp-connections` | Real MCP servers: Tavily web search, our people directory, time, web page fetch | Tools served by other programs; adapters; failing gracefully |
-| 04 | `04-harness-middleware` | Limits, retries, fallback model, tool errors, PII redaction, a policy hook, context editing, summarization, tool selection | The harness: rules in code around every call |
-| 05 | `05-memory` | Chats saved to SQLite, long-term memory across chats (automatic + tools), a memory panel | Short-term vs long-term memory; state that survives restarts |
-| 06 | `06-guardrails-and-approval` | Input and output guardrails driven by a **decision model**, risky-tool screening, human approval for emails | Guardrails as decisions with thresholds; humans in the loop |
-| 07 | `07-multi-agent` | A supervisor with docs, web and people specialists, planning with a to-do list, model routing | When to split work across agents, and how |
-| 08 | `08-tracing-and-evals` (= `main`) | Langfuse tracing, an in-app trace panel, a golden set with an LLM judge (pass^k) | Observability and proving it works |
-| 09 | `09-advanced-harness` | The full design: service API, ports and adapters, Postgres, rate limits, structured logging, containers | Production-grade HLD and LLD |
-| 10 | `10-aws-ready` | Bedrock, Aurora Postgres, S3, Secrets Manager, ECS Fargate, CloudWatch, infrastructure as code (not deployed) | Mapping the design onto a cloud |
+---
 
-Every branch builds on the one before, so the difference between two branches is the lesson:
+## Architecture Progression
 
-```bash
-git diff 03-mcp-connections 04-harness-middleware
+Each branch adds **one production layer** on top of the previous one. Click any branch in the roadmap below to jump straight into its code or inspect the exact diff.
+
+```mermaid
+flowchart LR
+    S01["01 · Mini ChatGPT"] --> S02["02 · Agent & Tools"]
+    S02 --> S03["03 · MCP Servers"]
+    S03 --> S04["04 · Middleware Harness"]
+    S04 --> S05["05 · Memory"]
+    S05 --> S06["06 · Guardrails & HITL"]
+    S06 --> S07["07 · Multi-Agent"]
+    S07 --> S08["08 · Tracing & Evals"]
+    S08 --> S09["09 · Prod Service"]
+    S09 --> S10["10 · AWS Ready"]
+    style S08 fill:#2563eb,stroke:#1e40af,stroke-width:3px,color:#ffffff
 ```
 
-## Setup (do this once)
+The demo application is the **CreateHQ Assistant** — an internal assistant for employees of CreateHQ that answers company policy questions, searches the web, looks up colleagues via MCP, performs calculations, remembers preferences across sessions, and sends emails with human-in-the-loop approval.
 
-1. **Install uv** (Python package manager): https://docs.astral.sh/uv/getting-started/installation/
-2. **Get the code and the first branch:**
-   ```bash
-   git clone https://github.com/mayank953/multi-agent-harness.git
-   cd multi-agent-harness
-   git checkout 01-mini-chatgpt
-   uv sync
-   ```
-3. **Configure:** `cp .env.example .env`. With `MODEL=fake` everything runs offline and free. For real answers, set `MODEL` and one key (see below).
-4. **Check:** `uv run python scripts/check_setup.py`
-5. **Run the app:** `uv run streamlit run app.py`
-6. **Run the tests:** `uv run pytest -q`
+---
 
-Moving to the next branch: `git checkout 02-agent-and-tools && uv sync`.
+## Interactive Branch Roadmap
 
-### Which model?
+| Stage | Branch | What It Adds | Key Takeaway | Diff |
+|:---:|---|---|---|:---:|
+| **01** | [`01-mini-chatgpt`](https://github.com/YODHAA/agents-playbook-for-scale/tree/01-mini-chatgpt) | Setup, single model call per turn, token streaming, swappable providers (OpenAI, Anthropic, OpenRouter, or offline `fake`) | What a chatbot really is; treating the LLM as a swappable dependency | *(start)* |
+| **02** | [`02-agent-and-tools`](https://github.com/YODHAA/agents-playbook-for-scale/tree/02-agent-and-tools) | `create_agent`, tool calling (company docs search, calculator), and user context | The agent loop: the model decides when to act, your code executes the tools | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/01-mini-chatgpt...02-agent-and-tools) |
+| **03** | [`03-mcp-connections`](https://github.com/YODHAA/agents-playbook-for-scale/tree/03-mcp-connections) | Real MCP servers: Tavily web search, company people directory, time, and web page fetch | Tools served by external programs via Model Context Protocol; adapters and graceful degradation | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/02-agent-and-tools...03-mcp-connections) |
+| **04** | [`04-harness-middleware`](https://github.com/YODHAA/agents-playbook-for-scale/tree/04-harness-middleware) | Call limits, retries, fallback model, tool error handling, PII redaction, policy hook, context editing, summarization, dynamic tool selection | The agent harness: deterministic rules in code wrapping every model and tool call | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/03-mcp-connections...04-harness-middleware) |
+| **05** | [`05-memory`](https://github.com/YODHAA/agents-playbook-for-scale/tree/05-memory) | SQLite conversation persistence, automatic & tool-driven long-term memory across sessions, and an in-app memory panel | Short-term thread state vs. long-term user memory that survives restarts | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/04-harness-middleware...05-memory) |
+| **06** | [`06-guardrails-and-approval`](https://github.com/YODHAA/agents-playbook-for-scale/tree/06-guardrails-and-approval) | Input & output guardrails driven by a decision model, risky-tool screening, and human-in-the-loop approval for emails | Guardrails as thresholded decisions; pausing execution for human approval on high-impact actions | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/05-memory...06-guardrails-and-approval) |
+| **07** | [`07-multi-agent`](https://github.com/YODHAA/agents-playbook-for-scale/tree/07-multi-agent) | Supervisor agent delegating to docs, web, and people specialists, to-do planning, and model routing | When and how to split work across specialized sub-agents without losing control | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/06-guardrails-and-approval...07-multi-agent) |
+| **08** | 👉 [`08-tracing-and-evals`](https://github.com/YODHAA/agents-playbook-for-scale/tree/08-tracing-and-evals) *(default `main`)* | Langfuse tracing, an in-app trace inspector panel, and a golden evaluation dataset with an LLM judge (`pass^k`) | Production observability and proving reliability with automated evaluations | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/07-multi-agent...08-tracing-and-evals) |
+| **09** | [`09-advanced-harness`](https://github.com/YODHAA/agents-playbook-for-scale/tree/09-advanced-harness) | Full service API, ports & adapters architecture, Postgres persistence, rate limiting, structured logging, and containers | Production-grade High-Level Design (HLD) and Low-Level Design (LLD) for scaling agents | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/08-tracing-and-evals...09-advanced-harness) |
+| **10** | [`10-aws-ready`](https://github.com/YODHAA/agents-playbook-for-scale/tree/10-aws-ready) | Amazon Bedrock, Aurora Postgres, S3, Secrets Manager, ECS Fargate, CloudWatch, and AWS CDK Infrastructure as Code | Mapping a multi-agent harness architecture onto production AWS cloud primitives | [diff](https://github.com/YODHAA/agents-playbook-for-scale/compare/09-advanced-harness...10-aws-ready) |
 
-| Option | `.env` | Key from |
+> **Tip:** Because every branch builds incrementally on the previous one, the diff between two adjacent branches *is* the lesson:
+> ```bash
+> git diff 03-mcp-connections 04-harness-middleware
+> ```
+
+---
+
+<a id="quick-start"></a>
+<details open>
+<summary><h2>⚡ Quick Start (Run in 60 Seconds — Works Offline Without API Keys)</h2></summary>
+
+### 1. Prerequisites
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (fast Python package & virtualenv manager).
+
+### 2. Clone & Sync
+```bash
+git clone https://github.com/YODHAA/agents-playbook-for-scale.git
+cd agents-playbook-for-scale
+git checkout 01-mini-chatgpt
+uv sync
+```
+
+### 3. Configure Environment (Keys Stay Local & Ignored)
+```bash
+cp .env.example .env
+```
+- **Zero-key offline mode (default):** Keep `MODEL=fake` in `.env` — everything runs locally, fast, and free.
+- **Live LLM mode:** Set `MODEL` and your provider API key in `.env` (see the provider matrix below). `.env` is listed in [`.gitignore`](.gitignore) so keys are never committed.
+
+### 4. Verify, Run & Test
+```bash
+# Verify environment setup
+uv run python scripts/check_setup.py
+
+# Launch the interactive Streamlit app
+uv run streamlit run app.py
+
+# Run the test suite
+uv run pytest -q
+```
+
+### 5. Move to Another Stage
+```bash
+git checkout 02-agent-and-tools && uv sync
+```
+
+</details>
+
+---
+
+<details>
+<summary><h2>🔑 Model Provider Matrix (.env Configuration)</h2></summary>
+
+| Provider | `.env` Settings | Where to Get a Key |
 |---|---|---|
-| Offline (no key) | `MODEL=fake` | – |
-| Anthropic | `MODEL=anthropic:claude-haiku-5-5` + `ANTHROPIC_API_KEY` | console.anthropic.com |
-| OpenAI | `MODEL=openai:<model id>` + `OPENAI_API_KEY` | platform.openai.com |
-| OpenRouter (one key, many models) | `MODEL=openrouter:<provider>/<model id>` + `OPENROUTER_API_KEY` | openrouter.ai |
+| **Offline (No Key)** | `MODEL=fake` | None required |
+| **Anthropic** | `MODEL=anthropic:claude-haiku-4-5` + `ANTHROPIC_API_KEY=...` | [console.anthropic.com](https://console.anthropic.com) |
+| **OpenAI** | `MODEL=openai:<model-id>` + `OPENAI_API_KEY=...` | [platform.openai.com](https://platform.openai.com) |
+| **OpenRouter** | `MODEL=openrouter:<provider>/<model-id>` + `OPENROUTER_API_KEY=...` | [openrouter.ai](https://openrouter.ai) |
 
-Copy model ids exactly from the provider's model list.
+> Always copy exact model IDs from your provider's documentation. Never commit `.env` or real API keys to Git.
 
-## Step guides
+</details>
 
-Each branch has a short guide in [`docs/steps/`](docs/steps): what was added, where it fits in the system, how to try it, and what to look at in the code.
+---
 
-## License
+<details>
+<summary><h2>🧪 Hands-On Lab Scripts (<code>learn/</code>)</h2></summary>
 
-MIT
+Run these minimal, self-contained scripts to study each concept in isolation:
+
+- [`learn/01_chatbot.py`](learn/01_chatbot.py) — `uv run python learn/01_chatbot.py`
+- [`learn/02_tool_by_hand.py`](learn/02_tool_by_hand.py) — `uv run python learn/02_tool_by_hand.py`
+- [`learn/03_agent_loop.py`](learn/03_agent_loop.py) — `uv run python learn/03_agent_loop.py`
+- [`learn/04_middleware.py`](learn/04_middleware.py) — `uv run python learn/04_middleware.py`
+- [`learn/05_memory.py`](learn/05_memory.py) — `uv run python learn/05_memory.py`
+- [`learn/06_approval.py`](learn/06_approval.py) — `uv run python learn/06_approval.py`
+- [`learn/07_subagent.py`](learn/07_subagent.py) — `uv run python learn/07_subagent.py`
+- [`learn/08_mcp.py`](learn/08_mcp.py) — `uv run python learn/08_mcp.py`
+- [`learn/09_evals.py`](learn/09_evals.py) — `uv run python learn/09_evals.py`
+
+</details>
+
+---
+
+<details>
+<summary><h2>📚 Architecture & Step-by-Step Documentation</h2></summary>
+
+- **[System Architecture Overview](docs/ARCHITECTURE.md)** *(in this branch)*
+- **[High-Level Design (HLD)](docs/HLD.md)** *(in this branch)*
+- **[Low-Level Design (LLD)](docs/LLD.md)** *(in this branch)*
+- **[AWS Cloud Deployment Blueprint](https://github.com/YODHAA/agents-playbook-for-scale/blob/10-aws-ready/docs/AWS.md)** *(on `10-aws-ready`)*
+
+**Step-by-step guides in this branch:**
+- [`docs/steps/01-mini-chatgpt.md`](docs/steps/01-mini-chatgpt.md)
+- [`docs/steps/02-agent-and-tools.md`](docs/steps/02-agent-and-tools.md)
+- [`docs/steps/03-mcp-connections.md`](docs/steps/03-mcp-connections.md)
+- [`docs/steps/04-harness-middleware.md`](docs/steps/04-harness-middleware.md)
+- [`docs/steps/05-memory.md`](docs/steps/05-memory.md)
+- [`docs/steps/06-guardrails-and-approval.md`](docs/steps/06-guardrails-and-approval.md)
+- [`docs/steps/07-multi-agent.md`](docs/steps/07-multi-agent.md)
+- [`docs/steps/08-tracing-and-evals.md`](docs/steps/08-tracing-and-evals.md)
+
+</details>
+
+---
+
+<details>
+<summary><h2>✅ Self-Guided Playbook Checklist</h2></summary>
+
+Track your progress as you work through the playbook:
+
+- [ ] **Stage 01:** Run `01-mini-chatgpt` with `MODEL=fake` and swap in a live provider
+- [ ] **Stage 02:** Inspect the agent tool-calling loop in `02-agent-and-tools`
+- [ ] **Stage 03:** Connect external MCP servers in `03-mcp-connections`
+- [ ] **Stage 04:** Trigger retries, PII redaction, and policy hooks in `04-harness-middleware`
+- [ ] **Stage 05:** Verify SQLite persistence and cross-session memory in `05-memory`
+- [ ] **Stage 06:** Test input/output guardrails and human email approval in `06-guardrails-and-approval`
+- [ ] **Stage 07:** Watch the supervisor delegate to specialists in `07-multi-agent`
+- [ ] **Stage 08:** Inspect traces and run the LLM-judge eval suite in `08-tracing-and-evals`
+- [ ] **Stage 09:** Study the production service API, ports & adapters, and Postgres design in `09-advanced-harness`
+- [ ] **Stage 10:** Review the AWS CDK stack (`Bedrock`, `Aurora`, `ECS Fargate`) in `10-aws-ready`
+
+</details>
+
+---
+
+<div align="center">
+
+[🚀 Start at Stage 01 (`01-mini-chatgpt`)](https://github.com/YODHAA/agents-playbook-for-scale/tree/01-mini-chatgpt) · [☁️ Jump to Stage 10 (`10-aws-ready`)](https://github.com/YODHAA/agents-playbook-for-scale/tree/10-aws-ready) · [🌿 All Branches](https://github.com/YODHAA/agents-playbook-for-scale/branches)
+
+MIT License · Built for learning and scaling multi-agent systems.
+
+</div>
