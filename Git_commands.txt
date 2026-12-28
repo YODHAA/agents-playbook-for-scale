@@ -1,8 +1,8 @@
 # 1. Clone repository
-gh repo clone mayank953/multi-agent-harness
+gh repo clone YODHAA/agents-playbook-for-scale
 
 # 2. Enter project
-cd multi-agent-harness
+cd agents-playbook-for-scale
 
 # 3. Fetch all branches
 git fetch --all --prune
